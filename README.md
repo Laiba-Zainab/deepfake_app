@@ -62,7 +62,7 @@ Follow these steps:
 Clone the GitHub repository:
 
 ```bash
-git clone https://github.com/ayeshasafeer1/deepfake-image-detector.git
+git clone https://github.com/Laiba-Zainab/deepfake_app.git
 ```
 
 Navigate into the project folder:
