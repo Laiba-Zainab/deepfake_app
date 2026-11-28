@@ -127,7 +127,7 @@ The application displays the prediction and related analysis for each uploaded i
 
 **Live Application:** https://deepfake--image--detector.streamlit.app/
 
-**GitHub Repository:** https://github.com/Laiba-Zainab/deepfake_app?utm_source=chatgpt.com
+**GitHub Repository:** https://github.com/Laiba-Zainab/deepfake_app
 
 **Training notebook:** https://colab.research.google.com/drive/1igjPtNLr98wQ1XpCcDM4lyJhvZTcdkAT?usp=sharing
 
