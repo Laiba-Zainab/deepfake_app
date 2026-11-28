@@ -1,246 +1,160 @@
-## Project Description
+# Deepfake Image Detection System Using Transfer Learning
 
-The AI-Generated Image and Deepfake Face Detector is a web-based application that analyzes face images and predicts whether an image is real or AI-generated/manipulated.
+## 1. Project Information
 
-The project uses a deep learning model based on ResNet50, fine-tuned for image classification. The application processes the uploaded image, detects and prepares the face, and passes it to the trained model for prediction.
+**Project Title:** Deepfake Image Detection System Using Transfer Learning
 
-The application displays the prediction result and confidence information. It also provides a Grad-CAM visualization to help users understand which image regions influenced the model's prediction.
+**Team Members:**
 
-## Main Features
+- Ayesha Safeer – 01-134242-031
+- Laiba Zainab – 01-134242-058
 
-- Upload a face image.
-- Detect and process the face.
-- Predict whether the image is Real or Fake.
-- Display prediction confidence.
-- Provide Grad-CAM visualization.
-- Interactive Streamlit web interface.
+## 2. Project Description
 
----
+The Deepfake Image Detection System is an AI-based application designed to identify whether an uploaded facial image is real or AI-generated/manipulated. Deepfake images can be difficult to distinguish from authentic images through visual inspection alone.
 
-## Software Requirements
+This project uses a fine-tuned ResNet50 convolutional neural network with transfer learning to analyze images and predict whether they are REAL or FAKE. A user-friendly web application built with Streamlit allows users to upload images, view predictions, and explore visual explanations of the model's results using Grad-CAM.
 
-**Programming Language:** Python
-**Python Version:** 3.10 or newer
+## 3. Requirements and Installation
 
-### Libraries Used
+### Software Requirements
 
-| Library      | Purpose                                            |
-| ------------ | -------------------------------------------------- |
-| Streamlit    | Creates the web application interface              |
-| PyTorch      | Runs the deep learning model                       |
-| Torchvision  | Provides image transformations and model utilities |
-| NumPy        | Numerical and array operations                     |
-| Pandas       | Data handling                                      |
-| Pillow       | Image loading and processing                       |
-| Scikit-image | Image processing operations                        |
-| Matplotlib   | Displays visualizations                            |
+- Python 3.10 or 3.11
+- pip (Python package installer)
+- Internet connection for installing dependencies
 
-All required libraries are listed in the `requirements.txt` file.
+### Required Libraries
 
-The project uses CPU-only PyTorch wheels to reduce installation size on supported systems.
+- Streamlit – Web application interface
+- PyTorch – Deep learning framework
+- Torchvision – Pretrained models and image transformations
+- NumPy – Numerical operations
+- Pandas – Data handling and result tables
+- Pillow (PIL) – Image processing
+- Scikit-image – Image processing utilities
+- Matplotlib – Visualization and plotting
 
----
+### Dataset Information
 
-## Project Folder Structure
+The project uses the Deepfake and Real Images dataset, available on Kaggle.
+Dataset Name: Deepfake and Real Images Dataset
+Author: Manjil Karki
+Dataset Link: https://www.kaggle.com/datasets/manjilkarki/deepfake-and-real-images
 
-```text
-deepfake_app/
-│
-├── __pycache__/
-│
-├── .streamlit/
-│   └── config.toml
-│
-├── assets/
-│   └── theme.css
-│
-├── model/
-│   ├── best.pt
-│   └── final_settings.json
-│
-├── samples/
-│   └── README.txt
-│
-├── .gitignore
-├── app.py
-├── check_setup.py
-├── model_utils.py
-├── pipeline.py
-├── README.md
-└── requirements.txt
-```
+### Installation
 
-### File and Folder Descriptions
-
-| File/Folder           | Purpose                                                                         |
-| --------------------- | ------------------------------------------------------------------------------- |
-| `app.py`              | Main Streamlit application                                                      |
-| `pipeline.py`         | Handles image processing and prediction steps                                   |
-| `model_utils.py`      | Loads the trained model and provides model utilities                            |
-| `check_setup.py`      | Checks whether the project setup and model files are available                  |
-| `requirements.txt`    | Contains all required Python libraries                                          |
-| `model/`              | Stores the trained model and its configuration                                  |
-| `best.pt`             | Contains the trained ResNet50 model weights                                     |
-| `final_settings.json` | Stores model configuration settings                                             |
-| `.streamlit/`         | Contains Streamlit configuration                                                |
-| `config.toml`         | Configures the Streamlit application                                            |
-| `assets/`             | Stores application design resources                                             |
-| `theme.css`           | Contains custom styling for the application                                     |
-| `samples/`            | Contains sample-related project information                                     |
-| `.gitignore`          | Specifies files Git should ignore                                               |
-| `README.md`           | Provides project documentation                                                  |
-| `__pycache__/`        | Contains automatically generated Python cache files; not required for execution |
-
----
-
-## Installation and Execution Instructions
-
-Follow these steps to run the project on a Windows computer.
-
-### Step 1: Install Python
-
-Install Python 3.10 or newer.
-
-Check the installed version:
+Open Command Prompt in the project folder and run:
 
 ```bash
-python --version
+pip install -r requirements.txt
 ```
 
-### Step 2: Open the Project Folder
+This installs all the required libraries.
 
-Open Command Prompt or the VS Code terminal and navigate to the project folder:
+## 4. How to Run the Project
+
+The project includes a previously trained model, so users do not need to train it again to run the application.
+
+Follow these steps:
+
+**Step 1: Download or Clone the Project**
+
+Clone the GitHub repository:
 
 ```bash
-cd path\to\deepfake_app
+git clone https://github.com/ayeshasafeer1/deepfake-image-detector.git
 ```
 
-Replace `path\to\deepfake_app` with the actual location of your project folder.
+Navigate into the project folder:
 
-### Step 3: Create a Virtual Environment
+```bash
+cd deepfake-image-detector
+```
+
+**Step 2: Create a Virtual Environment**
 
 ```bash
 python -m venv .venv
 ```
 
-### Step 4: Activate the Virtual Environment
+**Step 3: Activate the Virtual Environment**
 
 ```bash
 .venv\Scripts\activate
 ```
 
-### Step 5: Install Required Libraries
-
-First, upgrade pip:
-
-```bash
-python -m pip install --upgrade pip
-```
-
-Then install the project dependencies:
+**Step 4: Install the Required Libraries**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-If PyTorch installation fails, remove the first `--extra-index-url` line from `requirements.txt` and try installing again.
+**Step 5: Run the Application**
 
-### Step 6: Check the Project Setup
-
-Run:
-
-```bash
-python check_setup.py
-```
-
-This checks whether the required project components and model files are available.
-
-### Step 7: Run the Application
+Execute the following command:
 
 ```bash
 streamlit run app.py
 ```
 
-### Step 8: Open the Application
+**Step 6: Open the Application**
 
-The application should open automatically in your browser.
-
-If it does not open, visit:
+Streamlit will start a local server and provide a URL, usually:
 
 ```text
 http://localhost:8501
 ```
 
----
+Open this URL in a web browser to access the application.
 
-## Expected Output
+**Note:** The trained model weights (best.pt) and configuration file (final_settings.json) must remain inside the model folder for the application to work correctly.
 
-After successfully running the application:
+## 5. Expected Output
 
-1. The Streamlit application interface appears.
-2. The user uploads a face image.
-3. The application processes the uploaded image.
-4. The trained ResNet50 model analyzes the image.
-5. The application displays a prediction as Real or Fake.
-6. Confidence information and Grad-CAM visualization are displayed where supported.
+When the application runs successfully, the user will see the Deepfake Image Detector dashboard.
 
-**Expected Result:** The application provides a prediction indicating whether the uploaded face image is likely to be real or AI-generated/manipulated.
+The application provides the following functionality:
 
----
+- Upload one or multiple images in JPG, JPEG, PNG, or WebP format.
+- Analyze uploaded images to classify them as REAL or FAKE.
+- View the model's prediction score (P(real)).
+- View Grad-CAM visualizations to understand which image regions influenced the prediction.
+- Adjust available detection settings through the sidebar.
+- View information about the model, its performance, and evaluation results.
+- Download prediction results as a CSV file.
 
-## 7. Model Information
+The application displays the prediction and related analysis for each uploaded image.
 
-| Component               | Description                 |
-| ----------------------- | --------------------------- |
-| Model Architecture      | ResNet50                    |
-| Deep Learning Framework | PyTorch                     |
-| Task                    | Binary Image Classification |
-| Classes                 | Real and Fake               |
-| Model Weights           | `model/best.pt`             |
-| Model Configuration     | `model/final_settings.json` |
-| Visualization Technique | Grad-CAM                    |
+**Live Application:** https://deepfake--image--detector.streamlit.app/
 
-The trained model weights and configuration file are included in the `model` folder.
+**GitHub Repository:** https://github.com/Laiba-Zainab/deepfake_app?utm_source=chatgpt.com
 
----
+**Training notebook:** https://colab.research.google.com/drive/1igjPtNLr98wQ1XpCcDM4lyJhvZTcdkAT?usp=sharing
 
-## Troubleshooting
+## 6. Project Files and Folder Structure
 
-### Problem: Model File Not Found
+| File/Folder | Purpose |
+|---|---|
+| app.py | Main Streamlit application responsible for the user interface and image analysis workflow. |
+| model_utils.py | Contains model-related utilities, including loading the trained model and prediction support. |
+| pipeline.py | Handles image preprocessing, face detection/cropping, and the prediction pipeline. |
+| check_setup.py | Checks the project environment and setup. |
+| requirements.txt | Lists all Python libraries required to run the project. |
+| README.md | Provides project information, installation instructions, and usage guidelines. |
+| .gitignore | Specifies files and folders that should not be tracked by Git. |
+| .streamlit/ | Contains Streamlit application configuration and theme settings. |
+| assets/ | Contains the application's custom CSS styling. |
+| model/ | Contains the trained model weights (best.pt) and model configuration (final_settings.json). |
+| samples/ | Reserved for sample images that can optionally be used to test the application. |
 
-- Make sure `best.pt` exists inside the `model` folder.
-- Make sure `final_settings.json` is also present.
+## 7. Important Notes
 
-### Problem: ModuleNotFoundError
-
-Install the dependencies again:
-
-```bash
-pip install -r requirements.txt
-```
-
-### Problem: Streamlit Command Not Found
-
-Run:
-
-```bash
-python -m streamlit run app.py
-```
-
-### Problem: No Face Detected
-
-Try uploading a clear image in which the face is visible and not heavily cropped or covered.
+- The trained model is included in the project, so separate model training is not required to run the application.
+- The application supports JPG, JPEG, PNG, and WebP image formats.
+- The maximum upload size is 20 MB per image.
+- Deepfake detection is not completely reliable. Predictions should be treated as an indication rather than absolute proof of authenticity.
+- The project is also deployed online using Streamlit Community Cloud.
 
 ---
 
-## Conclusion
-
-This project demonstrates the application of deep learning and computer vision techniques for detecting AI-generated and manipulated face images.
-
-By using a fine-tuned ResNet50 model, image-processing techniques, Grad-CAM visualization, and a Streamlit interface, the system provides an accessible way to analyze face images and display classification results.
-
-The project demonstrates practical applications of Python programming, deep learning, computer vision, image processing, and explainable AI.
-
----
-
-
+The text is unchanged. I only fixed the broken code fence around Steps 3 and 4 so it renders properly in a README.
