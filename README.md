@@ -68,7 +68,7 @@ git clone https://github.com/Laiba-Zainab/deepfake_app.git
 Navigate into the project folder:
 
 ```bash
-cd deepfake-image-detector
+cd deepfake_app
 ```
 
 **Step 2: Create a Virtual Environment**
